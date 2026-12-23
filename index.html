@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>استوديو مخطط الدائرة للمحرك الحثي ثلاثي الطور — B.L. Theraja Ch. 35</title>
+  <meta name="description" content="تطبيق تعليمي تفاعلي ثلاثي الأبعاد لطلاب السنة الثالثة هندسة كهربائية لدراسة وحل جميع مسائل مخطط الدائرة (17 مسألة) من كتاب B.L. Theraja الفصل 35." />
+
+  <!-- Google Fonts (Cairo for Arabic UI + Inter & JetBrains Mono for Engineering Math) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp LaTeX formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-light">
+  <!-- ===================== STICKY HEADER & 17-TAB NAVIGATION ===================== -->
+  <header class="studio-header">
+    <div class="header-top">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19h18" />
+            <path d="M5 19V5" />
+            <path d="M6.5 16.5a6.5 6.5 0 0 1 13 0" />
+            <path d="M5 19l11.5-9.5" />
+            <circle cx="13" cy="16.5" r="1.2" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">استوديو مخطط الدائرة — المحرك الحثي ثلاثي الطور</h1>
+          <p class="brand-sub">B.L. Theraja, <em>Electrical Technology</em> · Chapter 35 · 17 مسألة محلولة هندسياً بدقة تحليلية 100% + أدوات رسم 3D</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="view-mode-switch" role="group" aria-label="وضع العرض">
+          <button id="btnViewDesktop" class="view-btn active" type="button" title="وضع الحاسوب الطبيعي">💻 الحاسوب</button>
+          <button id="btnViewMobile" class="view-btn" type="button" title="تفعيل وضع الجوال الملائم للشاشات الصغيرة">📱 الجوال</button>
+        </div>
+        <button id="btnRefGuide" class="btn btn-accent-outline" type="button">
+          <span>📐</span>
+          <span>دليل الرموز والقوانين السريع</span>
+        </button>
+        <button id="btnSoundToggle" class="btn btn-icon" type="button" title="تشغيل/كتم صوت أدوات الرسم">
+          <span id="soundIcon">🔇</span>
+          <span id="soundLabel">صوت الأدوات</span>
+        </button>
+        <button id="btnThemeToggle" class="btn btn-icon" type="button" title="تبديل المظهر الفاتح/الداكن">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">داكن</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <div class="filter-row">
+        <div class="filter-pills" role="tablist" aria-label="تصفية المسائل">
+          <button class="filter-pill active" data-filter="all" type="button">الكل (17)</button>
+          <button class="filter-pill" data-filter="example" type="button">الأمثلة المحلولة (7)</button>
+          <button class="filter-pill" data-filter="tutorial" type="button">التمارين غير المحلولة (10)</button>
+        </div>
+        <div id="navSummary" class="progress-hint">اختر أي مسألة من الشريط أدناه لبدء الدراسة والإنشاء الهندسي</div>
+      </div>
+      <nav id="tabsStrip" class="tabs-strip" aria-label="تبويبات المسائل"></nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN 4-SECTION WORKSPACE ===================== -->
+  <main id="workspace" class="workspace">
+    <!-- Hero header populated dynamically -->
+    <section id="problemHero" class="problem-hero"></section>
+
+    <!-- Section A: Problem Statement, Givens & Requireds -->
+    <section class="section-card" id="sectionA">
+      <header class="section-header">
+        <div class="section-title-group">
+          <span class="section-letter">A</span>
+          <div>
+            <h2>نص المسألة، المعطيات والمطاليب</h2>
+            <span class="sec-en">Problem Statement, Givens &amp; Requireds</span>
+          </div>
+        </div>
+      </header>
+      <div class="section-body" id="sectionABody"></div>
+    </section>
+
+    <!-- Section B: Pre-Drawing Analytical Steps -->
+    <section class="section-card" id="sectionB">
+      <header class="section-header">
+        <div class="section-title-group">
+          <span class="section-letter">B</span>
+          <div>
+            <h2>حسابات ما قبل الرسم (قاعدة الخطوتين: القانون ← التعويض)</h2>
+            <span class="sec-en">Pre-Drawing Analytical Calculations</span>
+          </div>
+        </div>
+        <span class="hover-tip">اضغط على أي زر <strong>?</strong> لشرح القانون ومن أين جاء كل رقم</span>
+      </header>
+      <div class="section-body">
+        <div id="sectionBBody" class="steps-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section C: Interactive Millimeter Graph Paper & 3D Drafting Simulation -->
+    <section class="section-card" id="sectionC">
+      <header class="section-header">
+        <div class="section-title-group">
+          <span class="section-letter">C</span>
+          <div>
+            <h2>ورق المليمتر التفاعلي ومحاكاة أدوات الرسم ثلاثية الأبعاد</h2>
+            <span class="sec-en">Interactive Millimeter Graph Paper &amp; 3D Drafting Engine</span>
+          </div>
+        </div>
+        <div class="drafting-toolbar">
+          <div class="camera-switch" role="group" aria-label="زاوية الكاميرا">
+            <button id="camTopBtn" class="cam-btn active" type="button">منظور علوي دقيق (Top-Down Exact)</button>
+            <button id="camDeskBtn" class="cam-btn" type="button">منظور طاولة الرسم 3D</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="canvas-stage-wrap">
+        <div id="draftingStage" style="width:100%;height:100%;"></div>
+        <div class="canvas-zoom-float" aria-label="تكبير وتصغير">
+          <button id="btnZoomIn" type="button" title="تكبير">+</button>
+          <button id="btnZoomOut" type="button" title="تصغير">−</button>
+          <button id="btnResetView" type="button" title="إعادة ضبط المنظور">⌂</button>
+        </div>
+      </div>
+
+      <!-- Playback Controls -->
+      <div class="playback-deck">
+        <div class="playback-row">
+          <div class="toolbar-group">
+            <button id="btnPrev" class="btn" type="button">⏮ السابق</button>
+            <button id="btnPlayAll" class="btn btn-primary" type="button">▶ تشغيل تلقائي</button>
+            <button id="btnNext" class="btn" type="button">التالي ⏭</button>
+            <button id="btnReplay" class="btn" type="button">↻ إعادة الخطوة</button>
+            <button id="btnResetSteps" class="btn" type="button">↺ إعادة تعيين</button>
+            <button id="btnShowFull" class="btn btn-accent-outline" type="button">✓ إظهار الرسم كاملاً</button>
+          </div>
+          <label class="speed-control">
+            <span>السرعة:</span>
+            <input id="speedSlider" type="range" min="0.5" max="2.5" step="0.25" value="1" />
+            <span id="speedReadout" class="mono">1.0×</span>
+          </label>
+        </div>
+        <div id="timelineDots" class="timeline-dots" aria-label="خطوات الرسم"></div>
+      </div>
+
+      <!-- Live Step Inspector -->
+      <div id="stepInspector" class="step-inspector"></div>
+
+      <!-- Color Legend -->
+      <div class="diagram-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#1e293b;"></span> المحاور ونصف الدائرة</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#0284c7;"></span> تيار اللاحمل I₀</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span> تيار القصر I_SN</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#dc2626;"></span> العمود المنصّف وزاوية φ₀</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#059669;"></span> خط الخرج والقدرة الخارجة</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#ea580c;"></span> خط العزم وأقصى عزم</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#0f766e;"></span> تيار الحمل الكامل OP</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#7c3aed;"></span> مماس أقصى معامل قدرة OW</span>
+      </div>
+    </section>
+
+    <!-- Section D: Post-Drawing Final Calculations -->
+    <section class="section-card" id="sectionD">
+      <header class="section-header">
+        <div class="section-title-group">
+          <span class="section-letter">D</span>
+          <div>
+            <h2>حساب المطاليب النهائية من الرسم</h2>
+            <span class="sec-en">Post-Drawing Measurements &amp; Final Answers</span>
+          </div>
+        </div>
+        <span class="hover-tip">✨ مرّر المؤشر أو اضغط على أي شارة قطعة (مثل OP أو PL) لإضاءتها مباشرةً على الرسم!</span>
+      </header>
+      <div class="section-body">
+        <div id="sectionDBody" class="steps-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    استوديو مخطط الدائرة للمحرك الحثي ثلاثي الطور — مبني بدقة هندسية تحليلية 100% وفق الفصل 35 من كتاب <strong class="ltr">B.L. Theraja, Electrical Technology</strong>
+  </footer>
+
+  <!-- ===================== STARTUP WELCOME SPLASH MODAL ===================== -->
+  <div id="welcomeModal" class="welcome-backdrop open" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
+    <div class="welcome-panel">
+      <button id="welcomeModalClose" class="modal-close welcome-close" type="button" aria-label="إغلاق">×</button>
+      <div class="welcome-badge">⚡ استوديو مخطط الدائرة · Chapter 35</div>
+      <h2 id="welcomeModalTitle" class="welcome-title">تم تصميم هذا الموقع بمساعدة رقبة تشارلي كيرك</h2>
+      <p class="welcome-subtitle">ادعوا له بالشفاء العاجل</p>
+      <button id="btnEnterStudio" class="btn btn-primary welcome-cta" type="button">
+        <span>دخول إلى الاستوديو</span>
+        <span>←</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== '?' HELP POPOVER MODAL ===================== -->
+  <div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-panel modal-sm">
+      <div class="modal-head">
+        <h3 id="helpModalTitle">💡 شرح مبسّط للخطوة</h3>
+        <button id="helpModalClose" class="modal-close" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div id="helpModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===================== QUICK REFERENCE GUIDE MODAL ===================== -->
+  <div id="refModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="refModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="refModalTitle">📐 دليل الرموز والقوانين السريع — مخطط الدائرة</h3>
+        <button id="refModalClose" class="modal-close" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div id="refModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===================== SCRIPTS (CDN + Local Modules) ===================== -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="mathEngine.js"></script>
+  <script src="problemsData.js"></script>
+  <script src="drafting3D.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
